@@ -30,3 +30,5 @@ console.log(relativeSizeConverter(targetSize)); // 계산된 동적 사이즈 �
 
 예외
 - `ReferenceError('Invalid cachedValue')` 캐시에서 유효하지 않은 값에 접근하였을 때 발생합니다. 전달된 인수가 숫자인지 확인해주세요.
+
+***
