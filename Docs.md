@@ -31,4 +31,7 @@ console.log(relativeSizeConverter(targetSize)); // 계산된 동적 사이즈 �
 예외
 - `ReferenceError('Invalid cachedValue')` 캐시에서 유효하지 않은 값에 접근하였을 때 발생합니다. 전달된 인수가 숫자인지 확인해주세요.
 
+아티클
+- [기기별 사이즈에 따른 레이아웃 너비 개선](https://medium.com/@jeongbaebang/%EC%9D%BC%EA%B4%80%EB%90%9C-%EB%94%94%EC%9E%90%EC%9D%B8-%EA%B2%BD%ED%97%98%EC%9D%84-%EC%9C%84%ED%95%9C-%EA%B0%9C%EB%B0%9C%EC%A0%81-%EA%B3%A0%EB%AF%BC-%EB%94%94%EC%9E%90%EC%9D%B8-%EC%8B%9C%EC%8A%A4%ED%85%9C%EA%B3%BC-%EC%BB%B4%ED%8F%AC%EB%84%8C%ED%8A%B8%EC%9D%98-%ED%99%9C%EC%9A%A9-d1a8b0bd126b)
+
 ***
