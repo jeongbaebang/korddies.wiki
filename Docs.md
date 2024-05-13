@@ -1,9 +1,9 @@
-### convertToRelativeSize
+### generateResponsiveStyle
 
-`convertToRelativeSize: (number, number) => (number) => number`
+`generateResponsiveStyle: (number, number) => (number) => number`
 
 동작
-- `convertToRelativeSize` 함수는 주어진 디바이스 너비를 기반으로 상대적인 크기를 계산할 수 있는 함수를 반환합니다.
+- `generateResponsiveStyle` 함수는 주어진 디바이스 너비를 기반으로 상대적인 크기를 계산할 수 있는 함수를 반환합니다.
 - 반환된 함수는 동일한 인자에 대해 계산된 값을 캐싱하여, 재호출 시 캐시된 값을 반환합니다. 이를 통해 연산 비용을 최소화할 수 있습니다.
 
 인수
@@ -20,7 +20,7 @@ const currentDeviceWidth = Dimensions.get('window').width; // 현재 디바이�
 const referenceDeviceWidth = 393; // 예: iPhone 15의 너비
 const targetSize = 40; // 계산하고자 하는 타겟 사이즈
 
-const relativeSizeConverter = convertToRelativeSize(
+const relativeSizeConverter = generateResponsiveStyle(
   currentDeviceWidth,
   referenceDeviceWidth,
 );
@@ -36,30 +36,28 @@ console.log(relativeSizeConverter(targetSize)); // 계산된 동적 사이즈 �
 
 ***
 
-### applyRelativeSizes
+### responsiveStyleAdapter
 
-`applyRelativeSizes: (number, number) => (ViewStyle | TextStyle) => ViewStyle | TextStyle`
+`responsiveStyleAdapter: ((number) => number) => (style) => style`
 
 동작
-- applyRelativeSizes는 [convertToRelativeSize](#convertToRelativeSize) 함수를 확장하여, 스타일 객체를 전달받고 이를 기반으로 계산된 스타일 객체를 반환합니다.
-- 전달된 스타일 객체 내의 각 스타일 속성 중 숫자값에 대해서 상대적 크기 계산을 수행합니다. 숫자가 아닌 값은 변경 없이 그대로 반환됩니다.
+- 전달된 스타일 객체 내의 각 스타일 속성 중 숫자값에 대해서 계산을 수행합니다. 숫자가 아닌 값은 변경 없이 그대로 반환됩니다.
 
 인수
-- `currentDeviceWidth: number` 현재 디바이스의 너비.
-- `referenceDeviceWidth: number` 비교 기준이 되는 디바이스의 너비.
+- `converter: (targetSize: number) => number` 객체를 순회하면서 계산을 수행할 함수를 전달합니다.
 
-반환값 `(ViewStyle | TextStyle) => ViewStyle | TextStyle`
+반환값 `(style) => style`
 - 입력된 스타일 객체를 계산하여 적용된 새로운 스타일 객체를 반환하는 함수입니다.
 
 예제 코드
 ```tsx
 const currentDeviceWidth = Dimensions.get('window').width; // 현재 디바이스의 너비
 const referenceDeviceWidth = 393; // 예: iPhone 15의 너비
-
-const sizeConverter = applyRelativeSizes(
+const converter = generateResponsiveStyle(
   currentDeviceWidth,
   referenceDeviceWidth,
 );
+const sizeConverter = responsiveStyleAdapter(converter);
 
 const styles = StyleSheet.create({
   container: sizeConverter({
@@ -74,5 +72,4 @@ const styles = StyleSheet.create({
 });
 ```
 
-예외
-- `ReferenceError('Invalid cachedValue')` 캐시에서 유효하지 않은 값에 접근하였을 때 발생합니다.
+***
