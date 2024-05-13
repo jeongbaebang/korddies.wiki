@@ -1,0 +1,32 @@
+***
+
+### `convertToRelativeSize: (number, number) => (number) => number`
+
+동작
+- `convertToRelativeSize` 함수는 주어진 디바이스 너비를 기반으로 상대적인 크기를 계산할 수 있는 함수를 반환합니다.
+- 반환된 함수는 동일한 인자에 대해 계산된 값을 캐싱하여, 재호출 시 캐시된 값을 반환합니다. 이를 통해 연산 비용을 최소화할 수 있습니다.
+
+인수
+- `currentDeviceWidth: number` 현재 디바이스의 너비를 전달합니다.
+- `referenceDeviceWidth: number` 비교 기준이 되는 디바이스의 너비를 전달합니다.
+- `computeCore?: (styleSize: number, currentDeviceWidth: number, referenceDeviceWidth: number) => number` (선택적): 상대적인 크기를 계산하는 사용자 정의 함수를 제공할 수 있습니다. 제공하지 않을 경우 기본 계산 로직이 사용됩니다.
+
+반환값 `(targetSize: number) => number`
+- 실제 스타일링에 적용할 크기를 계산하여 반환하는 함수입니다.
+
+예제 코드
+```tsx
+const currentDeviceWidth = Dimensions.get('window').width; // 현재 디바이스의 너비
+const referenceDeviceWidth = 393; // 예: iPhone 15의 너비
+const targetSize = 40; // 계산하고자 하는 타겟 사이즈
+
+const relativeSizeConverter = convertToRelativeSize(
+  currentDeviceWidth,
+  referenceDeviceWidth,
+);
+
+console.log(relativeSizeConverter(targetSize)); // 계산된 동적 사이즈 값 반환
+```
+
+예외
+- `ReferenceError('Invalid cachedValue')` 캐시에서 유효하지 않은 값에 접근하였을 때 발생합니다. 전달된 인수가 숫자인지 확인해주세요.
