@@ -1,6 +1,6 @@
-***
+### convertToRelativeSize
 
-### `convertToRelativeSize: (number, number) => (number) => number`
+`convertToRelativeSize: (number, number) => (number) => number`
 
 동작
 - `convertToRelativeSize` 함수는 주어진 디바이스 너비를 기반으로 상대적인 크기를 계산할 수 있는 함수를 반환합니다.
