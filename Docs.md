@@ -73,3 +73,57 @@ const styles = StyleSheet.create({
 ```
 
 ***
+
+### Cache
+
+`Cache: <K, V>() => Cache<K, V>`
+
+동작
+- 키와 값을 저장하고, 캐싱된 값을 관리하는 기능을 제공합니다. 캐싱된 값을 조회하거나, 새로운 값을 계산하여 저장할 수 있습니다.
+
+인수
+- 없음
+
+반환값 
+- cache 인스턴스를 반환합니다.
+
+메서드
+- `find(key: K): V`
+
+  - **동작**: 주어진 키에 해당하는 값을 캐시에서 찾습니다. 캐시에 값이 없으면 `ReferenceError`를 발생시킵니다.
+  - **인수**: `key: K` - 찾고자 하는 키.
+  - **반환값**: `V` - 키에 해당하는 값.
+
+- `set(key: K, value: V): void`
+
+  - **동작**: 주어진 키와 값을 캐시에 저장합니다.
+  - **인수**: `key: K` - 저장할 키, `value: V` - 저장할 값.
+
+- `has(key: K): boolean`
+
+  - **동작**: 주어진 키가 캐시에 있는지 여부를 확인합니다.
+  - **인수**: `key: K` - 확인할 키.
+  - **반환값**: `boolean` - 키가 캐시에 있으면 `true`, 없으면 `false`.
+
+- `calculate(key: K, fn: (key: K) => V): V`
+
+  - **동작**: 주어진 키가 캐시에 있으면 해당 값을 반환하고, 없으면 `fn` 함수를 사용하여 값을 계산하고 캐시에 저장한 후 반환합니다.
+  - **인수**: `key: K` - 계산할 키, `fn: (key: K) => V` - 값을 계산할 함수.
+  - **반환값**: `V` - 키에 해당하는 값.
+
+예제 코드
+```tsx
+const cache = new Cache<number, string>();
+
+cache.set(1, 'value1');
+
+console.log(cache.find(1)); // 'value1'
+console.log(cache.has(2)); // false
+
+const calculateFunction = (key: number) => `calculatedValue${key}`;
+
+console.log(cache.calculate(2, calculateFunction)); // 'calculatedValue2'
+console.log(cache.find(2)); // 'calculatedValue2'
+```
+
+***
