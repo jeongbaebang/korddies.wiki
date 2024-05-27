@@ -38,13 +38,14 @@ console.log(relativeSizeConverter(targetSize)); // 계산된 동적 사이즈 �
 
 ### responsiveStyleAdapter
 
-`responsiveStyleAdapter: ((number) => number) => (style) => style`
+`responsiveStyleAdapter: ((number) => number, options?: StyleKeys[] = ['flex']) => (style) => style`
 
 동작
 - 전달된 스타일 객체 내의 각 스타일 속성 중 숫자값에 대해서 계산을 수행합니다. 숫자가 아닌 값은 변경 없이 그대로 반환됩니다.
 
 인수
-- `converter: (targetSize: number) => number` 객체를 순회하면서 계산을 수행할 함수를 전달합니다.
+- converter: (targetSize: number) => number - 객체를 순회하면서 계산을 수행할 함수를 전달합니다.
+- options?: StyleKeys[] - 계산에서 제외될 키 값을 명시합니다. 기본값은 ['flex']로, flex 키에 해당하는 값은 계산하지 않습니다.
 
 반환값 `(style) => style`
 - 입력된 스타일 객체를 계산하여 적용된 새로운 스타일 객체를 반환하는 함수입니다.
