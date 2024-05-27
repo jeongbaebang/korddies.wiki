@@ -12,7 +12,7 @@
 - `computeCore?: (styleSize: number, currentDeviceWidth: number, referenceDeviceWidth: number) => number` (선택적): 상대적인 크기를 계산하는 사용자 정의 함수를 제공할 수 있습니다. 제공하지 않을 경우 기본 계산 로직이 사용됩니다.
 
 반환값 `(targetSize: number) => number`
-- 실제 스타일링에 적용할 크기를 계산하여 반환하는 함수입니다.
+- 실제 스타일링에 적용할 크기를 계산하여 반환하는 계산함수를 반환합니다.
 
 예제 코드
 ```tsx
