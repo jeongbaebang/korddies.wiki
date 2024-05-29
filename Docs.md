@@ -1,3 +1,48 @@
+### Link (HOC)
+`Link: (Component, link, screenParams) => (props: ComponentProps) => JSX.Element`
+
+동작
+- Link 고차 컴포넌트는 네비게이션 링크로 변환할 컴포넌트를 받아서, 클릭 시 지정된 스크린으로 네비게이션하는 기능을 추가합니다.
+
+인수
+- `Component: ComponentType<P>` - 네비게이션 링크로 변환할 컴포넌트 타입을 전달합니다.
+- `link: L` - 네비게이션할 스크린의 이름을 전달합니다.
+- `screenParams?: AllParamList[L]` - 네비게이션할 때 전달할 매개변수를 선택적으로 전달합니다.
+
+반환값 `(props: ComponentProps) => JSX.Element`
+- 네비게이션 기능이 추가된 컴포넌트를 반환하는 함수입니다.
+
+예제 코드
+```tsx
+// 네비게이션할 스크린의 이름과 매개변수 타입을 지정합니다.
+type HomeScreenProps = { message: string };
+
+// 기본 컴포넌트를 정의합니다.
+const HomeScreen: React.FC<HomeScreenProps> = ({ message }) => (
+  <View>
+    <Text>{message}</Text>
+  </View>
+);
+
+// HomeScreen 컴포넌트를 네비게이션 링크로 변환합니다.
+const HomeLink = Link(HomeScreen, 'Home', { message: 'Hello, World!' });
+
+const App = () => (
+  <View>
+    {/* 네비게이션 링크로 변환된 컴포넌트를 사용합니다. */}
+    <HomeLink />
+  </View>
+);
+```
+
+주의사항
+- link로 전달하는 스크린 이름은 반드시 AllParamList 타입에 정의되어 있어야 합니다.
+- screenParams로 전달하는 매개변수는 선택적이며, 해당 스크린의 네비게이션 매개변수 타입과 일치해야 합니다.
+- useNavigation 훅을 통해 네비게이션 객체를 가져오며, navigate 메서드를 사용하여 지정된 스크린으로 네비게이션합니다.
+- Pressable 컴포넌트로 감싸서 클릭 이벤트를 처리합니다.
+
+***
+
 ### generateResponsiveStyle
 
 `generateResponsiveStyle: (number, number) => (number) => number`
@@ -44,8 +89,8 @@ console.log(relativeSizeConverter(targetSize)); // 계산된 동적 사이즈 �
 - 전달된 스타일 객체 내의 각 스타일 속성 중 숫자값에 대해서 계산을 수행합니다. 숫자가 아닌 값은 변경 없이 그대로 반환됩니다.
 
 인수
-- converter: (targetSize: number) => number - 객체를 순회하면서 계산을 수행할 함수를 전달합니다.
-- options?: StyleKeys[] - 계산에서 제외될 키 값을 명시합니다. 기본값은 ['flex']로, flex 키에 해당하는 값은 계산하지 않습니다.
+- `converter: (targetSize: number) => number` - 객체를 순회하면서 계산을 수행할 함수를 전달합니다.
+- `options?: StyleKeys[]` - 계산에서 제외될 키 값을 명시합니다. 기본값은 ['flex']로, flex 키에 해당하는 값은 계산하지 않습니다.
 
 반환값 `(style) => style`
 - 입력된 스타일 객체를 계산하여 적용된 새로운 스타일 객체를 반환하는 함수입니다.
